@@ -1,0 +1,25 @@
+{
+  "name": "apick-biz-status-bulk",
+  "version": "1.0.0",
+  "description": "사업자 상태 일괄 조회 — 사업자등록번호 CSV 를 읽어 계속·휴업·폐업 상태와 과세유형을 한 번에 조회하고 폐업 거래처를 표시합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "biz-status-bulk": "bin/biz-status-bulk.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/biz-status-bulk.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "business",
+    "csv"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

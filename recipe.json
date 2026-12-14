@@ -1,0 +1,81 @@
+{
+  "id": "apick-biz-status-bulk",
+  "bin": "biz-status-bulk",
+  "title": "사업자 상태 일괄 조회",
+  "description": "사업자등록번호 CSV 를 읽어 계속·휴업·폐업 상태와 과세유형을 한 번에 조회하고 폐업 거래처를 표시합니다.",
+  "usage": "<파일.csv|값...>",
+  "input": {
+    "type": "csv",
+    "column": "사업자번호",
+    "alias": [
+      "사업자등록번호",
+      "biz_no"
+    ],
+    "normalize": "bizno10"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/biz_detail",
+      "params": {
+        "biz_no": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "상호",
+      "path": [
+        "회사명"
+      ]
+    },
+    {
+      "name": "상태",
+      "path": [
+        "사업자상태"
+      ]
+    },
+    {
+      "name": "과세유형",
+      "path": [
+        "과세유형"
+      ]
+    },
+    {
+      "name": "폐업일",
+      "path": [
+        "폐업일"
+      ],
+      "fmt": "date"
+    }
+  ],
+  "flags": [
+    {
+      "label": "확인 필요(계속사업자 아님)",
+      "when": [
+        {
+          "col": "상태",
+          "op": "ne",
+          "value": "계속사업자"
+        },
+        {
+          "col": "처리상태",
+          "op": "eq",
+          "value": "완료"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "상태",
+      "title": "상태별"
+    },
+    {
+      "type": "flagged",
+      "title": "확인 필요"
+    }
+  ]
+}
